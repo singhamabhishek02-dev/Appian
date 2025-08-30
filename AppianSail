@@ -1,0 +1,205 @@
+        a!cardLayout(
+        contents:a!sectionLayout( 
+          label: "Communication and Accessibility",
+          labelColor: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_DARK_BLUE,
+          contents:  {
+          a!richTextDisplayField(
+            value: {
+              a!richTextItem(
+                text: "Preferred methods of communication: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: a!forEach(
+                  {
+                    split(
+                      {
+                        ri!selectedClientData.communicationnReferences
+                      },
+                      "|"
+                    )
+                  },
+                  concat(
+                    index(
+                      ri!communicationMethod.name,
+                      wherecontains(
+                        tointeger(fv!item),
+                        tointeger(ri!communicationMethod.id)
+                      ),
+                      {}
+                    ),
+                    if(
+                      length(
+                        split(
+                          {
+                            ri!selectedClientData.communicationnReferences
+                          },
+                          "|"
+                        )
+                      ) = fv!index,
+                      "",
+                      " , "
+                    )
+                  )
+                ),
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG",
+                showWhen: length({ri!selectedClientData.communicationnReferences})>0
+              ),
+              char(10),
+              a!richTextItem(
+                text: "Accessibility needs: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: a!forEach(
+                  {
+                    split(
+                      {
+                        ri!selectedClientData.accessibilityNeeds
+                      },
+                      "|"
+                    )
+                  },
+                  concat(
+                    index(
+                      ri!accessibilityNeeds.name,
+                      wherecontains(
+                        tointeger(fv!item),
+                        tointeger(ri!accessibilityNeeds.id)
+                      ),
+                      {}
+                    ),
+                    if(
+                      length(
+                        split(
+                          {
+                            ri!selectedClientData.accessibilityNeeds
+                          },
+                          "|"
+                        )
+                      ) = fv!index,
+                      "",
+                      " , "
+                    )
+                  )
+                ),
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG",
+                showWhen: length({ri!selectedClientData.accessibilityNeeds})>0
+              ),
+              char(10),
+              a!richTextItem(
+                text: "First Language: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: index(
+                  ri!languages.name,
+                  wherecontains(
+                    tointeger(ri!selectedClientData.firstLanguageId),
+                    tointeger(ri!languages.id)
+                  ),
+                  {}
+                ),
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG"
+              ),
+              char(10),
+              a!richTextItem(
+                text: "Preferred Language: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: index(
+                  ri!languages.name,
+                  wherecontains(
+                    tointeger(
+                      ri!selectedClientData.preferredLanguageId
+                    ),
+                    tointeger(ri!languages.id)
+                  ),
+                  {}
+                ),
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG"
+              ),
+              char(10),
+              a!richTextItem(
+                text: "Legal Name: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: ri!selectedClientData.legalName,
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG"
+              ),
+              char(10),
+              a!richTextItem(
+                text: "NHS Number: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: ri!selectedClientData.nhsNumber,
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG"
+              ),
+              char(10),
+              a!richTextItem(
+                text: "Date of Birth: ",
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_ORANGE,
+                style: "STRONG"
+              ),
+              a!richTextItem(
+                text: concat(
+                  if(
+                    a!isNullOrEmpty(ri!selectedClientData.dateOfBirth),
+                    "",
+                    text(
+                      ri!selectedClientData.dateOfBirth,
+                      "DD MMM YYYY"
+                    )
+                  ),
+                  " ( ",
+                  if(
+                    a!isNullOrEmpty(ri!selectedClientData.dateOfBirth),
+                    0,
+                    if(
+                      and(
+                        OR(
+                          month(today()) > month(ri!selectedClientData.dateOfBirth),
+                          month(today()) = month(ri!selectedClientData.dateOfBirth)
+                        ),
+                        day(today()) >= day(ri!selectedClientData.dateOfBirth)
+                      ),
+                      year(today()) - year(ri!selectedClientData.dateOfBirth),
+                      year(today()) - year(ri!selectedClientData.dateOfBirth) - 1
+                    )
+                  ),
+                  " years old )"
+                ),
+                color: cons!RAH_CRS_HEX_CODE_COLOUR_RAH_BREAK,
+                style: "STRONG"
+              ),
+              char(10)
+            },
+            marginAbove: "NONE",
+            marginBelow: "NONE",
+            labelPosition: "COLLAPSED",
+          )
+        },
+          marginAbove: "NONE",
+          marginBelow: "NONE"
+        ),
+        shape: "SEMI_ROUNDED",
+        style: "TRANSPARENT",
+        showWhen: ri!page = "communication",
+        marginAbove: "STANDARD",
+        marginBelow: "STANDARD"
+        ),
